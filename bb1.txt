@@ -1,0 +1,472 @@
+<configuration-text>
+## Last changed: 2026-02-18 07:48:20 PST
+version 25.4R1.9;
+groups {
+    member0 {
+        system {
+            host-name bb1;
+            backup-router 10.52.127.254;
+        }
+        interfaces {
+            fxp0 {
+                unit 0 {
+                    family inet {
+                        address 10.52.110.199/19;
+                    }
+                }
+            }
+        }
+    }
+    global {
+        system {
+            root-authentication {
+                encrypted-password "$1$ZUlES4dp$OUwWo1g7cLoV/aMWpHUnC/";
+            }
+            login {
+                class wheel {
+                    permissions snmp;
+                }
+                user regress {
+                    uid 928;
+                    class superuser;
+                    shell csh;
+                    authentication {
+                        encrypted-password "$1$kPU..$w.4FGRAGanJ8U4Yq6sbj7.";
+                    }
+                }
+                user remote {
+                    uid 2000;
+                    class super-user;
+                }
+            }
+            services {
+                netconf {
+                    ssh;
+                }
+                ssh {
+                    root-login allow;
+                }
+                finger;
+                ftp;
+                rlogin;
+                telnet;
+                xnm-clear-text;
+            }
+            domain-name englab.juniper.net;
+            domain-search [ englab.juniper.net juniper.net jnpr.net ];
+            time-zone America/Los_Angeles;
+            debugger-on-break;
+            dump-on-panic;
+            authentication-order [ password radius ];
+            name-server {
+                10.49.32.95;
+                10.49.32.97;
+            }
+            radius-server {
+                10.48.144.16 secret "$9$TQ/t1IcSrKAt0IRheK8X7VYgaZDm5zNdiqmTn6";
+                10.48.144.17 secret "$9$GqUqf3nCApOPfQn690ORhSeWL7-boZDylsgoGHk";
+            }
+            syslog {
+                host log {
+                    kernel info;
+                    any notice;
+                    pfe info;
+                    interactive-commands any;
+                }
+                file messages {
+                    kernel info;
+                    any notice;
+                    authorization info;
+                    pfe info;
+                    archive world-readable;
+                }
+                file security {
+                    interactive-commands any;
+                    archive world-readable;
+                }
+            }
+            processes {
+                routing enable;
+                ntp enable;
+                management enable;
+                watchdog enable;
+                snmp enable;
+                inet-process enable;
+                mib-process enable;
+            }
+            ntp {
+                boot-server 66.129.255.75;
+                server 66.129.255.75;
+                server 172.29.131.60;
+                server 172.29.135.60;
+            }
+        }
+        chassis {
+            dump-on-panic;
+        }
+        snmp {
+            location "Systest lab";
+            contact "Jay Lloyd";
+            interface fxp0.0;
+            community public {
+                authorization read-only;
+            }
+            community private {
+                authorization read-write;
+            }
+        }
+        routing-options {
+            static {
+                /* corperate and alpha net */
+                route 172.16.0.0/12 {
+                    next-hop 10.52.127.254;
+                    retain;
+                    no-readvertise;
+                }
+                /* eng lab nets */
+                route 192.168.0.0/16 {
+                    next-hop 10.52.127.254;
+                    retain;
+                    no-readvertise;
+                }
+                /* IT Networks */
+                route 10.0.0.0/8 {
+                    next-hop 10.52.127.254;
+                    retain;
+                    no-readvertise;
+                }
+                /* Sacramento */
+                route 66.129.0.0/16 {
+                    next-hop 10.52.127.254;
+                    retain;
+                    no-readvertise;
+                }
+            }
+        }
+    }
+}
+apply-groups [ global member0 ];
+system {
+    ports {
+        console log-out-on-disconnect;
+    }
+}
+chassis {
+    network-services enhanced-ip;
+}
+services {
+    rpm {
+        twamp {
+            server {
+                authentication-mode none;
+                light;
+            }
+        }
+    }
+}
+interfaces {
+    ge-0/0/0 {
+        unit 0 {
+            family inet {
+                address 192.168.112.0/31;
+            }
+            family iso;
+            family mpls {
+                maximum-labels 16;
+            }
+        }
+    }
+    ge-0/0/1 {
+        unit 0 {
+            family inet {
+                address 192.168.113.0/31;
+            }
+            family iso;
+            family mpls {
+                maximum-labels 16;
+            }
+        }
+    }
+    ge-0/0/2 {
+        unit 0 {
+            family inet {
+                address 192.168.114.0/31;
+            }
+            family iso;
+            family mpls {
+                maximum-labels 16;
+            }
+        }
+    }
+    ge-0/0/3 {
+        unit 0 {
+            family inet {
+                address 192.168.200.101/24;
+            }
+        }
+    }
+    ge-0/0/5 {
+        unit 0 {
+            family inet {
+                address 100.64.11.1/31;
+            }
+            family mpls;
+        }
+    }
+    lo0 {
+        unit 0 {
+            family inet {
+                address 1.1.1.11/32;
+            }
+        }
+    }
+}
+policy-options {
+    policy-statement bgp-to-ted {
+        term ok {
+            from family traffic-engineering;
+            then accept;
+        }
+    }
+    policy-statement es-r8-high {
+        term ok {
+            from {
+                protocol spring-te;
+                srte-color 1001;
+                source-routing-path name-regex r8*;
+                inactive: route-filter 8.8.8.88/32 exact;
+            }
+            then accept;
+        }
+    }
+    policy-statement exp-bgp-rr {
+        term te-bgpls {
+            from family traffic-engineering;
+            then accept;
+        }
+        then reject;
+    }
+    policy-statement exp-ias-bgp {
+        term TE {
+            from {
+                family traffic-engineering;
+                protocol [ express-segments bgp-ls-epe ];
+            }
+            then accept;
+        }
+        then reject;
+    }
+    policy-statement exp-ospf-sr {
+        term nodesid {
+            from {
+                route-filter 1.1.1.11/32 exact;
+            }
+            then {
+                prefix-segment {
+                    algorithm 151 index 201 node-segment;
+                    index 1;
+                    node-segment;
+                }
+                accept;
+            }
+        }
+        then reject;
+    }
+    policy-statement lb {
+        then {
+            load-balance per-packet;
+        }
+    }
+    policy-statement ted-to-bgp {
+        term ok {
+            from protocol [ ospf bgp-ls-epe express-segments ];
+            then accept;
+        }
+        then reject;
+    }
+    community col151 members color:0:151;
+}
+routing-options {
+    flex-algorithm 151 {
+        color 151;
+        use-transport-class;
+    }
+    route-distinguisher-id 1.1.1.11;
+    resolution {
+        preserve-nexthop-hierarchy;
+    }
+    autonomous-system 200;
+    static {
+        route 20.20.20.20/32 next-hop 192.168.200.1;
+    }
+    transport-class {
+        auto-create;
+    }
+    forwarding-table {
+        export lb;
+    }
+}
+protocols {
+    bgp {
+        group rr {
+            type internal;
+            local-address 1.1.1.11;
+            family inet {
+                unicast;
+            }
+            family inet-vpn {
+                unicast;
+            }
+            family traffic-engineering {
+                unicast;
+            }
+            export exp-bgp-rr;
+            neighbor 20.20.20.20;
+        }
+        group ias {
+            type external;
+            family traffic-engineering {
+                unicast;
+            }
+            export exp-ias-bgp;
+            peer-as 100;
+            neighbor 100.64.11.0 {
+                egress-te-adj-segment SVC-HIGH {
+                    label 1010211;
+                    next-hop 100.64.11.0;
+                    te-link-attribute {
+                        igp-metric 20;
+                        delay-metric 700;
+                        admin-group HIGH;
+                    }
+                }
+            }
+        }
+    }
+    express-segments {
+        segment-template R8-HIGH {
+            metric {
+                igp 35;
+            }
+        }
+        segment-set R8-HIGH {
+            membership-policy es-r8-high;
+            template {
+                R8-HIGH;
+            }
+        }
+        traffic-engineering;
+    }
+    mpls {
+        traffic-engineering {
+            database {
+                import {
+                    l3-unicast-topology {
+                        bgp-link-state;
+                    }
+                    policy ted-to-bgp;
+                    bgp-ls-identifier 100;
+                }
+                export {
+                    policy bgp-to-ted;
+                    l3-unicast-topology;
+                }
+            }
+        }
+        admin-groups {
+            red 1;
+            HIGH 11;
+        }
+        label-range {
+            srgb-label-range 320000 330000;
+        }
+        interface ge-0/0/0.0;
+        interface ge-0/0/1.0;
+        interface ge-0/0/2.0;
+        interface ge-0/0/5.0;
+    }
+    ospf {
+        traffic-engineering {
+            l3-unicast-topology;
+            advertisement always;
+        }
+        source-packet-routing {
+            prefix-segment exp-ospf-sr;
+            flex-algorithm 151;
+        }
+        area 0.0.0.0 {
+            interface ge-0/0/0.0 {
+                interface-type p2p;
+                delay-measurement {
+                    normalize interval 100 offset 1;
+                    advertisement {
+                        periodic {
+                            threshold 100;
+                        }
+                    }
+                }
+            }
+            interface ge-0/0/1.0 {
+                interface-type p2p;
+                delay-measurement {
+                    normalize interval 100 offset 1;
+                    advertisement {
+                        periodic {
+                            threshold 100;
+                        }
+                    }
+                }
+            }
+            interface ge-0/0/2.0 {
+                interface-type p2p;
+                delay-measurement {
+                    normalize interval 100 offset 1;
+                    advertisement {
+                        periodic {
+                            threshold 100;
+                        }
+                    }
+                }
+            }
+            interface lo0.0 {
+                passive;
+            }
+        }
+    }
+    source-packet-routing {
+        preference 20;
+        no-chained-composite-next-hop;
+        segment-list r8-1-sl {
+            compute;
+            r3 ip-address 3.3.3.33;
+        }
+        compute-profile r8-1-prim-comp {
+            no-sid-stack-compression;
+            compute-segment-list r8-1-sl;
+            maximum-computed-segment-lists 4;
+        }
+        source-routing-path r8-1 {
+            to 8.8.8.88;
+            color 1001;
+            binding-sid 1040001;
+            primary {
+                r8-1-prim {
+                    compute {
+                        r8-1-prim-comp;
+                    }
+                }
+            }
+        }
+        source-routing-path-template abc {
+            primary {
+                xyz {
+                    compute;
+                }
+            }
+        }
+        use-transport-class {
+            inactive: inet3-install;
+        }
+    }
+}
+</configuration-text>

@@ -1,0 +1,202 @@
+<configuration-set>
+set version 25.4R1.9
+set groups member0 system host-name aa5
+set groups member0 system backup-router 10.52.127.254
+set groups member0 interfaces fxp0 unit 0 family inet address 10.52.112.136/19
+set groups global system root-authentication encrypted-password "$1$ZUlES4dp$OUwWo1g7cLoV/aMWpHUnC/"
+set groups global system login class wheel permissions snmp
+set groups global system login user regress uid 928
+set groups global system login user regress class superuser
+set groups global system login user regress shell csh
+set groups global system login user regress authentication encrypted-password "$1$kPU..$w.4FGRAGanJ8U4Yq6sbj7."
+set groups global system login user remote uid 2000
+set groups global system login user remote class super-user
+set groups global system services netconf ssh
+set groups global system services ssh root-login allow
+set groups global system services finger
+set groups global system services ftp
+set groups global system services rlogin
+set groups global system services telnet
+set groups global system services xnm-clear-text
+set groups global system domain-name englab.juniper.net
+set groups global system domain-search englab.juniper.net
+set groups global system domain-search juniper.net
+set groups global system domain-search jnpr.net
+set groups global system time-zone America/Los_Angeles
+set groups global system debugger-on-break
+set groups global system dump-on-panic
+set groups global system authentication-order password
+set groups global system authentication-order radius
+set groups global system name-server 10.49.32.95
+set groups global system name-server 10.49.32.97
+set groups global system radius-server 10.48.144.16 secret "$9$TQ/t1IcSrKAt0IRheK8X7VYgaZDm5zNdiqmTn6"
+set groups global system radius-server 10.48.144.17 secret "$9$GqUqf3nCApOPfQn690ORhSeWL7-boZDylsgoGHk"
+set groups global system syslog host log kernel info
+set groups global system syslog host log any notice
+set groups global system syslog host log pfe info
+set groups global system syslog host log interactive-commands any
+set groups global system syslog file messages kernel info
+set groups global system syslog file messages any notice
+set groups global system syslog file messages authorization info
+set groups global system syslog file messages pfe info
+set groups global system syslog file messages archive world-readable
+set groups global system syslog file security interactive-commands any
+set groups global system syslog file security archive world-readable
+set groups global system processes routing enable
+set groups global system processes ntp enable
+set groups global system processes management enable
+set groups global system processes watchdog enable
+set groups global system processes snmp enable
+set groups global system processes inet-process enable
+set groups global system processes mib-process enable
+set groups global system ntp boot-server 66.129.255.75
+set groups global system ntp server 66.129.255.75
+set groups global system ntp server 172.29.131.60
+set groups global system ntp server 172.29.135.60
+set groups global chassis dump-on-panic
+set groups global snmp location "Systest lab"
+set groups global snmp contact "Jay Lloyd"
+set groups global snmp interface fxp0.0
+set groups global snmp community public authorization read-only
+set groups global snmp community private authorization read-write
+set groups global routing-options static route 172.16.0.0/12 next-hop 10.52.127.254
+set groups global routing-options static route 172.16.0.0/12 retain
+set groups global routing-options static route 172.16.0.0/12 no-readvertise
+set groups global routing-options static route 192.168.0.0/16 next-hop 10.52.127.254
+set groups global routing-options static route 192.168.0.0/16 retain
+set groups global routing-options static route 192.168.0.0/16 no-readvertise
+set groups global routing-options static route 10.0.0.0/8 next-hop 10.52.127.254
+set groups global routing-options static route 10.0.0.0/8 retain
+set groups global routing-options static route 10.0.0.0/8 no-readvertise
+set groups global routing-options static route 66.129.0.0/16 next-hop 10.52.127.254
+set groups global routing-options static route 66.129.0.0/16 retain
+set groups global routing-options static route 66.129.0.0/16 no-readvertise
+set apply-groups global
+set apply-groups member0
+set system ports console log-out-on-disconnect
+set chassis network-services enhanced-ip
+set services rpm twamp server authentication-mode none
+set services rpm twamp server light
+set interfaces ge-0/0/0 unit 0 family inet address 192.168.35.1/31
+set interfaces ge-0/0/0 unit 0 family iso
+set interfaces ge-0/0/0 unit 0 family mpls
+set interfaces ge-0/0/1 unit 0 family inet address 192.168.45.1/31
+set interfaces ge-0/0/1 unit 0 family iso
+set interfaces ge-0/0/1 unit 0 family mpls
+set interfaces ge-0/0/2 unit 0 family inet address 192.168.56.0/31
+set interfaces ge-0/0/2 unit 0 family iso
+set interfaces ge-0/0/2 unit 0 family mpls
+set interfaces ge-0/0/3 unit 0 family inet address 192.168.57.0/31
+set interfaces ge-0/0/3 unit 0 family iso
+set interfaces ge-0/0/3 unit 0 family mpls
+set interfaces ge-0/0/4 unit 0 family inet address 192.168.58.0/31
+set interfaces ge-0/0/4 unit 0 family iso
+set interfaces ge-0/0/4 unit 0 family mpls
+set interfaces ge-0/0/5 unit 0 family inet address 192.168.100.105/24
+set interfaces lo0 unit 0 family inet address 5.5.5.5/32
+set interfaces lo0 unit 0 family iso address 49.0001.0005.0005.0005.00
+set policy-options policy-statement bgp-to-ted term ok from family traffic-engineering
+set policy-options policy-statement bgp-to-ted term ok then accept
+set policy-options policy-statement exp-bgp-rr term te-bgpls from family traffic-engineering
+set policy-options policy-statement exp-bgp-rr term te-bgpls then accept
+set policy-options policy-statement exp-bgp-rr then reject
+set policy-options policy-statement exp-isis-inst-core term nodesid from interface lo0.0
+set policy-options policy-statement exp-isis-inst-core term nodesid from route-filter 5.5.5.5/32 exact
+set policy-options policy-statement exp-isis-inst-core term nodesid then prefix-segment algorithm 141 index 105
+set policy-options policy-statement exp-isis-inst-core term nodesid then prefix-segment algorithm 141 node-segment
+set policy-options policy-statement exp-isis-inst-core term nodesid then prefix-segment index 5
+set policy-options policy-statement exp-isis-inst-core term nodesid then prefix-segment node-segment
+set policy-options policy-statement exp-isis-inst-core term nodesid then accept
+set policy-options policy-statement exp-isis-inst-core term master from protocol isis
+set policy-options policy-statement exp-isis-inst-core term master from protocol l-isis
+set policy-options policy-statement exp-isis-inst-core term master from route-filter 0.0.0.0/0 prefix-length-range /32-/32
+set policy-options policy-statement exp-isis-inst-core term master then prefix-segment redistribute
+set policy-options policy-statement exp-isis-inst-core term master then accept
+set policy-options policy-statement exp-isis-inst-core term f-a-141 from protocol l-isis
+set policy-options policy-statement exp-isis-inst-core term f-a-141 from rib junos-rti-tc-141.inet.3
+set policy-options policy-statement exp-isis-inst-core term f-a-141 from route-filter 0.0.0.0/0 prefix-length-range /32-/32
+set policy-options policy-statement exp-isis-inst-core term f-a-141 then prefix-segment redistribute
+set policy-options policy-statement exp-isis-inst-core term f-a-141 then accept
+set policy-options policy-statement exp-isis-inst-core then reject
+set policy-options policy-statement exp-isis-inst-master term nodesid from route-filter 5.5.5.5/32 exact
+set policy-options policy-statement exp-isis-inst-master term nodesid then prefix-segment algorithm 141 index 105
+set policy-options policy-statement exp-isis-inst-master term nodesid then prefix-segment algorithm 141 node-segment
+set policy-options policy-statement exp-isis-inst-master term nodesid then prefix-segment index 5
+set policy-options policy-statement exp-isis-inst-master term nodesid then prefix-segment node-segment
+set policy-options policy-statement exp-isis-inst-master term nodesid then accept
+set policy-options policy-statement exp-isis-inst-master term core from igp-instance access
+set policy-options policy-statement exp-isis-inst-master term core from igp-instance core
+set policy-options policy-statement exp-isis-inst-master term core from protocol isis
+set policy-options policy-statement exp-isis-inst-master term core from protocol l-isis
+set policy-options policy-statement exp-isis-inst-master term core from route-filter 0.0.0.0/0 prefix-length-range /32-/32
+set policy-options policy-statement exp-isis-inst-master term core then prefix-segment redistribute
+set policy-options policy-statement exp-isis-inst-master term core then accept
+set policy-options policy-statement exp-isis-inst-master term core-f-a-141 from protocol l-isis
+set policy-options policy-statement exp-isis-inst-master term core-f-a-141 from rib junos-rti-tc-141.inet.3
+set policy-options policy-statement exp-isis-inst-master term core-f-a-141 from route-filter 0.0.0.0/0 prefix-length-range /32-/32
+set policy-options policy-statement exp-isis-inst-master term core-f-a-141 then prefix-segment redistribute
+set policy-options policy-statement exp-isis-inst-master term core-f-a-141 then accept
+set policy-options policy-statement exp-isis-inst-master then reject
+set policy-options policy-statement ted-to-bgp term ok from protocol isis
+set policy-options policy-statement ted-to-bgp term ok then accept
+set policy-options policy-statement ted-to-bgp then reject
+set routing-options flex-algorithm 141 definition metric-type delay-metric
+set routing-options flex-algorithm 141 definition priority 100
+set routing-options flex-algorithm 141 color 141
+set routing-options flex-algorithm 141 use-transport-class
+set routing-options route-distinguisher-id 5.5.5.5
+set routing-options resolution preserve-nexthop-hierarchy
+set routing-options router-id 5.5.5.5
+set routing-options autonomous-system 100
+set routing-options static route 10.10.10.10/32 next-hop 192.168.100.1
+set routing-options transport-class auto-create
+set protocols bgp group rr type internal
+set protocols bgp group rr local-address 5.5.5.5
+set protocols bgp group rr family inet unicast
+set protocols bgp group rr family inet-vpn unicast
+set protocols bgp group rr family traffic-engineering unicast
+set protocols bgp group rr export exp-bgp-rr
+set protocols bgp group rr neighbor 10.10.10.10
+set protocols isis interface ge-0/0/0.0 level 1 disable
+set protocols isis interface ge-0/0/0.0 delay-measurement advertisement periodic threshold 100
+set protocols isis interface ge-0/0/0.0 point-to-point
+set protocols isis interface ge-0/0/1.0 level 1 disable
+set protocols isis interface ge-0/0/1.0 delay-measurement advertisement periodic threshold 100
+set protocols isis interface ge-0/0/1.0 point-to-point
+set protocols isis interface ge-0/0/2.0 level 1 disable
+set protocols isis interface ge-0/0/2.0 delay-measurement advertisement periodic threshold 100
+set protocols isis interface ge-0/0/2.0 point-to-point
+set protocols isis interface lo0.0
+set protocols isis source-packet-routing flex-algorithm 141
+set protocols isis level 2 wide-metrics-only
+set protocols isis level 1 disable
+set protocols isis traffic-engineering l3-unicast-topology
+set protocols isis traffic-engineering advertisement always
+set protocols isis export exp-isis-inst-master
+set protocols isis rfc7775-compliance
+set protocols isis-instance core interface ge-0/0/3.0 level 1 disable
+set protocols isis-instance core interface ge-0/0/3.0 delay-measurement advertisement periodic threshold 100
+set protocols isis-instance core interface ge-0/0/3.0 point-to-point
+set protocols isis-instance core interface ge-0/0/4.0 level 1 disable
+set protocols isis-instance core interface ge-0/0/4.0 delay-measurement advertisement periodic threshold 100
+set protocols isis-instance core interface ge-0/0/4.0 point-to-point
+set protocols isis-instance core interface lo0.0
+set protocols isis-instance core source-packet-routing flex-algorithm 141
+set protocols isis-instance core level 2 wide-metrics-only
+set protocols isis-instance core level 1 disable
+set protocols isis-instance core traffic-engineering l3-unicast-topology
+set protocols isis-instance core traffic-engineering advertisement always
+set protocols isis-instance core export exp-isis-inst-core
+set protocols isis-instance core rfc7775-compliance
+set protocols mpls traffic-engineering database import l3-unicast-topology bgp-link-state
+set protocols mpls traffic-engineering database import policy ted-to-bgp
+set protocols mpls traffic-engineering database import bgp-ls-identifier 100
+set protocols mpls traffic-engineering database export policy bgp-to-ted
+set protocols mpls traffic-engineering database export l3-unicast-topology
+set protocols mpls label-range srgb-label-range 300000 310000
+set protocols mpls interface ge-0/0/0.0
+set protocols mpls interface ge-0/0/1.0
+set protocols mpls interface ge-0/0/2.0
+set protocols mpls interface ge-0/0/3.0
+set protocols mpls interface ge-0/0/4.0
+</configuration-set>
